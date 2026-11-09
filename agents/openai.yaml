@@ -1,0 +1,4 @@
+interface:
+  display_name: "IB组卷"
+  short_description: "按教学范围选题去重，以原生 PDF 拼版并核对封面、图号、题号与页码"
+  default_prompt: "使用 $ib-paper-assembly，按本次教学范围和附件制作或修订 IB 物理考卷，保留题目内容并核对原生 PDF 排版。"
