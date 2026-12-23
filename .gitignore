@@ -5,3 +5,10 @@ __pycache__/
 Thumbs.db
 ~$*.docx
 Output/
+
+# Teacher-provided local papers and mark schemes
+/assets/past-papers/**
+!/assets/past-papers/AL/
+!/assets/past-papers/AL/.gitkeep
+!/assets/past-papers/IB/
+!/assets/past-papers/IB/.gitkeep

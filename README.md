@@ -27,6 +27,27 @@ cp -R ib-paper-assembly ~/.codex/skills/
 
 安装后应能找到 `~/.codex/skills/ib-paper-assembly/SKILL.md`。若同名目录已存在，先备份已有自定义内容，再更新。重新打开 Codex 会话后可用 `$ib-paper-assembly` 调用。其他代理请按其技能加载机制使用本目录。
 
+## 教师使用前请自行准备题库
+
+本仓库不附带历年试卷和评分标准。[IB 版权规定](https://www.ibo.org/terms-and-conditions/intellectual-property)和 [Cambridge 转载说明](https://help.cambridgeinternational.org/hc/en-gb/articles/203544371-Can-I-reproduce-Cambridge-past-examination-papers-on-the-school-s-website-my-website)对试题的复制和公开分发有限制。请使用学校或个人获准使用的原版 PDF，仅在本地组卷。
+
+1. 找到安装后的 `ib-paper-assembly/SKILL.md`。将解压后的 IB 物理试卷放入同级的 `assets/past-papers/IB/`。只有要混用 A Level 真题时，才需要准备 `assets/past-papers/AL/` 并在组卷要求中说明。
+2. 保留考季、时区、SL/HL 和卷型信息。需要答案时，把对应评分标准也放在相应考季目录中。以下文件名仅作示例。
+
+```text
+ib-paper-assembly/
+├── SKILL.md
+└── assets/past-papers/
+    ├── IB/2025-May/
+    │   ├── Physics_paper_2_TZ1_HL.pdf
+    │   └── Physics_paper_2_TZ1_HL_markscheme.pdf
+    └── AL/2022/                         # 可选
+        ├── 9702_s22_qp_42.pdf
+        └── 9702_s22_ms_42.pdf
+```
+
+Skill 会递归查找子目录，无需创建清单。已有题库可直接告诉助手 IB 和 AL 各自的文件夹路径，不用再复制一份。Git 默认忽略放入上述目录的本地材料。
+
 ## 使用前准备
 
 向代理提供可读取的文件或目录：
@@ -37,7 +58,7 @@ cp -R ib-paper-assembly ~/.codex/skills/
 - 考试名称/序号、时长、学校与课程信息；缺失的必要信息会先询问。
 - 如有自定义封面，直接提供该模板；它优先于附带模板。
 
-真题库、练习册和考纲由使用者自行提供。所有路径按当前项目确认，无固定盘符要求。输出默认放在当前项目 `Output/`，也可以指定其他位置。
+练习册和考纲由使用者提供。所有路径按当前项目确认，无固定盘符要求。输出默认放在当前项目 `Output/`，也可以指定其他位置。
 
 ## 使用示例
 
@@ -129,13 +150,14 @@ ib-paper-assembly/
 ├── LICENSE
 ├── requirements.txt
 ├── agents/openai.yaml
+├── assets/past-papers/{IB,AL}/  # 本地题库空目录
 ├── assets/Exam paper cover- DP.docx
 └── references/pdf-editing.md
 ```
 
 ## 许可
 
-本仓库提供的工作流、说明和中性封面模板采用 MIT License。使用者另行提供的真题、mark scheme、字体和学校标志按其各自的使用条件处理。
+本仓库提供的工作流、说明和中性封面模板采用 MIT License。真题、mark scheme、字体和学校标志按其各自的使用条件处理。
 
 ## 选题与质检
 
